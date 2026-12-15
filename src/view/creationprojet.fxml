@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="view.CreationProjetController">
+   <padding>
+      <Insets top="25" right="30" bottom="25" left="30" />
+   </padding>
+
+   <Label text="Créer un projet" style="-fx-font-size: 22px; -fx-font-weight: bold;" />
+
+   <Label text="Porteur de projet :" />
+   <Label fx:id="porteurlabel" style="-fx-font-weight: bold;" />
+
+   <Label text="Titre" />
+   <TextField fx:id="titre" promptText="Titre du projet" />
+
+   <Label text="Description" />
+   <TextArea fx:id="description" promptText="Décrivez votre projet"
+             prefRowCount="4" wrapText="true" />
+
+   <Label text="Catégorie" />
+   <ComboBox fx:id="categorie" prefWidth="250" />
+
+   <Label text="Montant souhaité (DT)" />
+   <TextField fx:id="montant" promptText="Ex. 5000" />
+
+   <Button text="Soumettre " onAction="#submit" />
+   <Label fx:id="message" wrapText="true" />
+</VBox>

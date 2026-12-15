@@ -1,8 +1,10 @@
+
 package models;
 
 public interface Validable {
-	void valider();
+
+    void valider();
+
     void refuser();
-	
 
 }

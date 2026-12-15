@@ -1,0 +1,58 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="view.DetailsProjetController"
+            prefWidth="800" prefHeight="550"
+            style="-fx-background-color: #f4f6f8;">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15"
+              style="-fx-background-color: #1a73e8;">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+            <Label text="YedFelYed"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="Détails du projet"
+                   style="-fx-font-size: 18px; -fx-text-fill: white;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="18">
+            <padding>
+                <Insets top="30" right="40" bottom="30" left="40"/>
+            </padding>
+
+            <Label fx:id="labelTitre"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+            <Label text="Description"/>
+            <Label fx:id="labelDescription" wrapText="true"/>
+
+            <Label text="Catégorie"/>
+            <Label fx:id="labelCategorie"/>
+
+            <Label text="Montant souhaité"/>
+            <Label fx:id="labelMontantSouhaite"/>
+
+            <Label text="Montant collecté"/>
+            <Label fx:id="labelMontantCollecte"/>
+
+            <Label text="Porteur du projet"/>
+            <Label fx:id="labelPorteur"/>
+
+            <Label text="Statut"/>
+            <Label fx:id="labelStatut"/>
+
+            <Button text="Retour à la liste" onAction="#retourListe"/>
+        </VBox>
+    </center>
+
+</BorderPane>

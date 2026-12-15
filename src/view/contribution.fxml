@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="view.ContributionController"
+            prefWidth="800" prefHeight="550"
+            style="-fx-background-color: #f4f6f8;">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-background-color: #1a73e8;">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+            <Label text="Contribuer à un projet"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Mon suivi" onAction="#allerSuivi"/>
+            <Button text="Accueil" onAction="#retourAccueil"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="10" prefWidth="320">
+            <padding>
+                <Insets top="20" right="10" bottom="20" left="20"/>
+            </padding>
+            <Label text="Projets" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <ListView fx:id="listeProjets" onMouseClicked="#choisirProjet" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="20" right="30" bottom="20" left="20"/>
+            </padding>
+
+            <VBox fx:id="panneauDetails" spacing="10"
+                  style="-fx-background-color: white; -fx-padding: 20; -fx-border-color: #dddddd;">
+                <Label fx:id="labelNom" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                <Label fx:id="labelObjectif"/>
+                <Label fx:id="labelCollecte"/>
+                <Label fx:id="labelRestant"/>
+                <ProgressBar fx:id="barreProgression" maxWidth="Infinity"/>
+
+                <Label text="Montant de la contribution (DT)"/>
+                <TextField fx:id="champMontant" promptText="ex : 50"/>
+                <Button fx:id="boutonContribuer" text="Contribuer" onAction="#contribuer" maxWidth="Infinity"
+                        style="-fx-background-color: #1a73e8; -fx-text-fill: white;"/>
+            </VBox>
+
+            <Label fx:id="message" wrapText="true"/>
+        </VBox>
+    </center>
+</BorderPane>
