@@ -9,7 +9,7 @@ import models.StatutProjet;
 
 public class ProjetService {
 
-    private List<Projet> projets = new ArrayList<>();
+	private static List<Projet> projets = new ArrayList<>();
 
     public void ajouterProjet(Projet projet) {
         if (projet != null) {
