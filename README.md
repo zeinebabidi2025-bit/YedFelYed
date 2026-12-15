@@ -1,4 +1,4 @@
-# YedFelYed 🌱
+# YedFelYed - PROJET COO POO
 
 **YedFelYed** est une application JavaFX de financement participatif de projets locaux (sociaux, environnementaux et économiques). Les porteurs de projet publient leurs projets, l'administrateur les valide ou les refuse, puis les citoyens (donateurs) les financent et suivent l'évolution de la collecte. Chaque événement important génère une notification.
 
