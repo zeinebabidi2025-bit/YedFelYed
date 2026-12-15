@@ -10,10 +10,10 @@ Ouvrir le projet comme projet Maven (Eclipse : File → Import → Existing Mave
 Terminal : mvn clean javafx:run
 
 **Comptes de test** (mot de passe : 1234)
-    **Rôle	         Email**
-Donateur	          foulen@mail.com
-Porteur de projet	  porteur@mail.com
-Administrateur	    admin@mail.com
+    **Rôle**	: Donateur                  **Email** :  foulen@mail.com
+    **Rôle**	: Porteur de projet         **Email** :  porteur@mail.com
+   **Rôle**	    : Administrateur            **Email** :  admin@mail.com
+	         
 
 
 **Mariem Hammemi · Yosr Arfa · Nour Ben Rouha · Nour Ben Romdhane · Zeineb Abidi**
