@@ -11,7 +11,8 @@
 
 <VBox spacing="12" xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="view.AdministrationController">
+      fx:controller="view.AdministrationController"
+      prefWidth="800" prefHeight="550">
    <padding>
       <Insets top="25" right="30" bottom="25" left="30" />
    </padding>
@@ -36,6 +37,7 @@
               style="-fx-background-color: #27ae60; -fx-text-fill: white;" />
       <Button text="Refuser" onAction="#refuser"
               style="-fx-background-color: #c0392b; -fx-text-fill: white;" />
+      <Button text="Retour à l'accueil" onAction="#retourAccueil" />
    </HBox>
 
    <Label fx:id="message" wrapText="true" />
