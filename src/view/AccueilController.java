@@ -32,6 +32,15 @@ public class AccueilController {
         Stage stage = (Stage) labelBienvenue.getScene().getWindow();
         stage.setScene(new Scene(root));
     }
+    @FXML
+    private void allerContribution() throws IOException {
+        Main.afficher("contribution.fxml");
+    }
+
+    @FXML
+    private void allerSuivi() throws IOException {
+        Main.afficher("suivi.fxml");
+    }
 
 
 }
