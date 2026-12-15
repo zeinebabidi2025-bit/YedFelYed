@@ -1,6 +1,8 @@
+
 package models;
 
 public interface Contributable {
-	void ajouterContribution(double montant);
+
+    void ajouterContribution(double montant);
 
 }

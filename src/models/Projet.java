@@ -1,70 +1,94 @@
+
 package models;
 
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
-public abstract class Projet implements Contributable {
-	
-    private String nom;
-    private double objectif;
+public abstract class Projet implements Validable, Contributable {
+
+    private String titre;
+    private String description;
+    private double montantSouhaite;
     private double montantCollecte;
+    private PorteurProjet porteur;
     private StatutProjet statut;
     private List<Contribution> contributions;
-    
-    @Override
-    public void ajouterContribution(double montant) {
-        montantCollecte += montant;
+
+    public Projet(String titre, String description,
+                  double montantSouhaite, PorteurProjet porteur) {
+
+        this.titre = titre;
+        this.description = description;
+        this.montantSouhaite = montantSouhaite;
+        this.porteur = porteur;
+        this.statut = StatutProjet.EN_ATTENTE;
+        this.montantCollecte = 0;
+        this.contributions = new ArrayList<>();
     }
 
-	public Projet(String nom, double objectif, double montantCollecte, StatutProjet statut) {
-		super();
-		this.nom = nom;
-		this.objectif = objectif;
-		this.montantCollecte = montantCollecte;
-		this.statut = statut;
-		this.contributions = new ArrayList<>();
-		
-	}
+    @Override
+    public void valider() {
+        statut = StatutProjet.VALIDE;
+    }
 
-	public String getNom() {
-		return nom;
-	}
+    @Override
+    public void refuser() {
+        statut = StatutProjet.REFUSE;
+    }
 
-	public void setNom(String nom) {
-		this.nom = nom;
-	}
+    @Override
+    public void ajouterContribution(double montant) {
 
-	public double getObjectif() {
-		return objectif;
-	}
+        if (montant <= 0 || statut != StatutProjet.VALIDE) {
+            return;
+        }
 
-	public void setObjectif(double objectif) {
-		this.objectif = objectif;
-	}
+        montantCollecte += montant;
 
-	public double getMontantCollecte() {
-		return montantCollecte;
-	}
+        if (montantCollecte >= montantSouhaite) {
+            statut = StatutProjet.FINANCE;
+        }
+    }
 
-	public void setMontantCollecte(double montantCollecte) {
-		this.montantCollecte = montantCollecte;
-	}
+    public abstract String getCategorie();
 
-	public StatutProjet getStatut() {
-		return statut;
-	}
+    public String getTitre() {
+        return titre;
+    }
 
-	public void setStatut(StatutProjet statut) {
-		this.statut = statut;
-	}
+    public void setTitre(String titre) {
+        this.titre = titre;
+    }
 
-	public List<Contribution> getContributions() {
-		return contributions;
-	}
+    public String getDescription() {
+        return description;
+    }
 
-	public void setContributions(List<Contribution> contributions) {
-		this.contributions = contributions;
-	}
-	
+    public void setDescription(String description) {
+        this.description = description;
+    }
 
+    public double getMontantSouhaite() {
+        return montantSouhaite;
+    }
+
+    public void setMontantSouhaite(double montantSouhaite) {
+        this.montantSouhaite = montantSouhaite;
+    }
+
+    public double getMontantCollecte() {
+        return montantCollecte;
+    }
+
+    public PorteurProjet getPorteur() {
+        return porteur;
+    }
+
+    public StatutProjet getStatut() {
+        return statut;
+    }
+
+    public List<Contribution> getContributions() {
+        return contributions;
+    }
 }
