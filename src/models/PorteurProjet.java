@@ -21,7 +21,7 @@ public class PorteurProjet extends Utilisateur   {
     }
     
     // creer un nv projet
-    public Project creerProjet(String titre , String description, double montant , String categorie )
+    public Projet creerProjet(String titre , String description, double montant , String categorie )
     {
     	if (titre == null || titre.isBlank() )
     	{
