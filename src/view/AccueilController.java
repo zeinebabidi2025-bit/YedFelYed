@@ -2,6 +2,8 @@ package view;
 
 import java.io.IOException;
 
+import javafx.scene.control.Alert;
+import models.Notification;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -80,7 +82,27 @@ public class AccueilController {
     }
 
     @FXML
-    private void allerNotifications() throws IOException {
-        Main.afficher("notifications.fxml");
+   
+    private void allerNotifications() {
+        Utilisateur u = UtilisateurService.getUtilisateurConnecte();
+        if (u == null) {
+            return;
+        }
+        NotificationService service = NotificationService.getInstance();
+        StringBuilder texte = new StringBuilder();
+        for (Notification n : service.getNotifications(u)) {
+            texte.append(n).append("\n");
+        }
+        if (texte.length() == 0) {
+            texte.append("Aucune notification.");
+        }
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Mes notifications");
+        alert.setHeaderText(service.nbNonLues(u) + " notification(s) non lue(s)");
+        alert.setContentText(texte.toString());
+        alert.showAndWait();
+        service.marquerToutesCommeLues(u);
+        boutonNotifications.setText("Notifications (0)");
     }
+    
 }

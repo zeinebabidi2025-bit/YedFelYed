@@ -3,6 +3,12 @@ import models.*;
 import java.util.ArrayList;
 
 public class NotificationService {
+	
+	private static final NotificationService INSTANCE = new NotificationService();
+
+	public static NotificationService getInstance() {
+		return INSTANCE;
+	}
 	private ArrayList<Notification> notifications;
 	
 	public NotificationService() {
@@ -43,24 +49,28 @@ public class NotificationService {
 	    }
 	    
 	    public void notifierValidation(Utilisateur porteur, Projet projet) {
-	        envoyer(porteur, "Votre projet \"" + projet.getNom() + "\" a été validé.");
+	        envoyer(porteur, "Votre projet \"" + projet.getTitre() + "\" a été validé.");
 	    }
 
 	    
-	    public void notifierRefus(Utilisateur porteur, Projet projet) {
-	        envoyer(porteur, "Votre projet \"" + projet.getNom() + "\" a été refusé.");
+	    public void notifierRefus(Utilisateur porteur, Projet projet, String motif) {
+	        String message = "Votre projet \"" + projet.getTitre() + "\" a été refusé.";
+	        if (motif != null && !motif.isBlank()) {
+	            message += " Motif : " + motif;
+	        }
+	        envoyer(porteur, message);
 	    }
 
 	    
 	    public void notifierContribution(Utilisateur porteur, Projet projet, double montant) {
 	        envoyer(porteur, "Nouvelle contribution de " + montant + " DT pour votre projet \""
-	                + projet.getNom() + "\".");
+	                + projet.getTitre() + "\".");
 	    }
 
 	    
 	    public void notifierObjectifAtteint(Utilisateur porteur, Projet projet) {
 	        envoyer(porteur, "Félicitations : l'objectif de votre projet \""
-	                + projet.getNom() + "\" est atteint !");
+	                + projet.getTitre() + "\" est atteint !");
 	    }
 	    
 

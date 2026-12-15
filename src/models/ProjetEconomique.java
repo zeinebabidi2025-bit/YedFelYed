@@ -4,9 +4,11 @@ public class ProjetEconomique extends ProjetDurable {
 	private String secteur;
 	private int emploisCrees;
 
-	public ProjetEconomique(String nom, double objectif, double montantCollecte, StatutProjet statut, String region,
-			int dureeMois, String secteur, int emploisCrees) {
-		super(nom, objectif, montantCollecte, statut, region, dureeMois);
+	
+	public ProjetEconomique(String titre, String description, double montantSouhaite, PorteurProjet porteur,
+			String region, int dureeMois, String secteur, int emploisCrees) {
+		super(titre, description, montantSouhaite, porteur, region, dureeMois);
+		
 		// TODO Auto-generated constructor stub
 		setSecteur(secteur);
 		setEmploisCrees(emploisCrees);
