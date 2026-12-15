@@ -7,7 +7,7 @@ public class PorteurProjet extends Utilisateur   {
 	private String telephone;
     private List <Projet> projets;
 	
-    //constructeur
+    
     public PorteurProjet(String nom, String prenom, String email, String motDePasse, String telephone) {
 		super(nom, prenom, email, motDePasse);
 		this.telephone = telephone;
@@ -20,7 +20,7 @@ public class PorteurProjet extends Utilisateur   {
     	return "porteur";
     }
     
-    // creer un nv projet
+    
     public Projet creerProjet(String titre , String description, double montant , String categorie )
     {
     	if (titre == null || titre.isBlank() )

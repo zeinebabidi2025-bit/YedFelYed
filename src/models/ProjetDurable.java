@@ -1,35 +1,29 @@
 package models;
 
 public abstract class ProjetDurable extends Projet {
-	
-	private String region;
-	private int dureeMois;
 
-	public ProjetDurable(String nom, double objectif, double montantCollecte, StatutProjet statut, String region, int dureeMois) {
-		// TODO Auto-generated constructor stub
-		super(nom, objectif, montantCollecte, statut);
-		this.region = region;
-		this.dureeMois = dureeMois;
-	}
+ private String region;
+ private int dureeMois;
 
-	public String getRegion() {
-		return region;
-	}
+ public ProjetDurable(String titre, String description, double montantSouhaite,
+   PorteurProjet porteur, String region, int dureeMois) {
+  super(titre, description, montantSouhaite, porteur);
+  setRegion(region);
+  setDureeMois(dureeMois);
+ }
 
-	public void setRegion(String region) {
-		this.region = region;
-	}
+ public String getRegion() { return region; }
 
-	public int getDureeMois() {
-		return dureeMois;
-	}
+ public void setRegion(String region) {
+  this.region = (region == null) ? "" : region;
+ }
 
-	public void setDureeMois(int dureeMois) {
-		this.dureeMois = dureeMois;
-	}
-	
-	
-	
+ public int getDureeMois() { return dureeMois; }
 
-
+ public void setDureeMois(int dureeMois) {
+  if (dureeMois < 0) {
+   throw new IllegalArgumentException("La durée ne peut pas être négative.");
+  }
+  this.dureeMois = dureeMois;
+ }
 }
