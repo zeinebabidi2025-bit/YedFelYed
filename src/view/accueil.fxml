@@ -18,8 +18,13 @@
                    style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white;"/>
             <Region HBox.hgrow="ALWAYS"/>
             <Label fx:id="labelBienvenue" style="-fx-text-fill: white;"/>
-            <Button text="Contribuer" onAction="#allerContribution"/>
-            <Button text="Mon suivi" onAction="#allerSuivi"/>
+            <Button text="Projets" onAction="#allerProjets"/>
+            <Button text="Catégories" onAction="#allerCategories"/>
+            <Button fx:id="boutonContribuer" text="Contribuer" onAction="#allerContribution"/>
+            <Button fx:id="boutonSuivi" text="Mon suivi" onAction="#allerSuivi"/>
+            <Button fx:id="boutonCreerProjet" text="Mes projets" onAction="#allerCreerProjet"/>
+            <Button fx:id="boutonAdministration" text="Administration" onAction="#allerAdministration"/>
+            <Button fx:id="boutonNotifications" text="Notifications" onAction="#allerNotifications"/>
             <Button text="Se déconnecter" onAction="#seDeconnecter"/>
         </HBox>
     </top>
@@ -44,9 +49,7 @@
                 <Label text="Économique"
                        style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #dddddd; -fx-font-size: 14px;"/>
             </HBox>
-
-            <Label text="Projets disponibles" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
-            <Label text="Aucun projet à afficher pour le moment." style="-fx-text-fill: gray;"/>
+            <Label text="Utilisez les boutons en haut pour consulter les projets." style="-fx-text-fill: gray;"/>
         </VBox>
     </center>
 </BorderPane>

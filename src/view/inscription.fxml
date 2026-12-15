@@ -4,16 +4,19 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="view.InscriptionController"
-      alignment="CENTER" spacing="8" prefWidth="400" prefHeight="550"
+      alignment="CENTER" spacing="6" prefWidth="400" prefHeight="600"
       style="-fx-background-color: #f4f6f8;">
 
     <padding>
-        <Insets top="30" right="60" bottom="30" left="60"/>
+        <Insets top="20" right="60" bottom="20" left="60"/>
     </padding>
 
     <Label text="Créer un compte" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+    <Label text="Je suis"/>
+    <ComboBox fx:id="choixRole" maxWidth="Infinity"/>
 
     <Label text="Nom"/>
     <TextField fx:id="champNom"/>
@@ -23,6 +26,9 @@
 
     <Label text="Email"/>
     <TextField fx:id="champEmail" promptText="exemple@mail.com"/>
+
+    <Label fx:id="labelTelephone" text="Téléphone"/>
+    <TextField fx:id="champTelephone" promptText="8 chiffres"/>
 
     <Label text="Mot de passe"/>
     <PasswordField fx:id="champMotDePasse"/>
@@ -35,7 +41,5 @@
 
     <Hyperlink text="Déjà un compte ? Se connecter" onAction="#allerConnexion"/>
 
-    <Label fx:id="message" style="-fx-text-fill: red;"/>
+    <Label fx:id="message" wrapText="true" style="-fx-text-fill: red;"/>
 </VBox>
-
-
