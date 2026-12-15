@@ -12,16 +12,15 @@ Terminal : mvn clean javafx:run
 **Comptes de test** (mot de passe : 1234)
 
 
-    **Rôle**	: Donateur                  
-	**Email** :  foulen@mail.com
+    Rôle	: Donateur                  
+	Email   :  foulen@mail.com
 
 	
-    **Rôle**	: Porteur de projet         
-	**Email** :  porteur@mail.com
+    Rôle	: Porteur de projet         
+	Email   :  porteur@mail.com
 	
-	
-   **Rôle**	    : Administrateur 
-   **Email** :  admin@mail.com
+    Rôle	: Administrateur 
+   Email    :  admin@mail.com
 	         
 
 
