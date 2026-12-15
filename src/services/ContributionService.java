@@ -13,11 +13,11 @@ public class ContributionService {
     // Enregistre une contribution.
     // Renvoie "OK" si tout s'est bien passé, sinon le message d'erreur.
     public static String contribuer(Donateur donateur, Projet projet, double montant) {
-        if (projet.getStatut() != StatutProjet.VALIDE) {
-            return "Projet non disponible : il n'est pas validé.";
-        }
         if (objectifAtteint(projet)) {
             return "L'objectif de ce projet est déjà atteint.";
+        }
+        if (projet.getStatut() != StatutProjet.VALIDE) {
+            return "Projet non disponible : il n'est pas validé.";
         }
         if (montant <= 0) {
             return "Le montant doit être supérieur à 0.";
@@ -52,7 +52,8 @@ public class ContributionService {
 
     // L'objectif est-il atteint ?
     public static boolean objectifAtteint(Projet projet) {
-        return projet.getMontantCollecte() >= projet.getObjectif();
+        return projet.getStatut() == StatutProjet.FINANCE
+                || projet.getMontantCollecte() >= projet.getMontantSouhaite();
     }
 
     // Montant qui reste à collecter
@@ -60,7 +61,7 @@ public class ContributionService {
         if (objectifAtteint(projet)) {
             return 0;
         }
-        return projet.getObjectif() - projet.getMontantCollecte();
+        return projet.getMontantSouhaite() - projet.getMontantCollecte();
     }
 
     // Taux de financement entre 0 et 1 (pour la barre de progression)
@@ -68,6 +69,6 @@ public class ContributionService {
         if (objectifAtteint(projet)) {
             return 1;
         }
-        return projet.getMontantCollecte() / projet.getObjectif();
+        return projet.getMontantCollecte() / projet.getMontantSouhaite();
     }
 }

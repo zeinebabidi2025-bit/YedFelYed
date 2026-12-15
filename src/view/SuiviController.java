@@ -35,7 +35,7 @@ public class SuiviController {
         ArrayList<Projet> projetsSoutenus = new ArrayList<>();
 
         for (Contribution c : historique) {
-            listeContributions.getItems().add(c.getProjet().getNom() + " : " + c.getMontant()
+            listeContributions.getItems().add(c.getProjet().getTitre() + " : " + c.getMontant()
                     + " DT (" + c.getDate().toLocalDate() + ")");
             if (!projetsSoutenus.contains(c.getProjet())) {
                 projetsSoutenus.add(c.getProjet());
@@ -46,11 +46,11 @@ public class SuiviController {
 
         // Évolution de la collecte des projets soutenus
         for (Projet p : projetsSoutenus) {
-            String etat = p.getMontantCollecte() + " / " + p.getObjectif() + " DT";
+            String etat = p.getMontantCollecte() + " / " + p.getMontantSouhaite() + " DT";
             if (ContributionService.objectifAtteint(p)) {
                 etat = etat + " (objectif atteint)";
             }
-            listeProjets.getItems().add(p.getNom() + " : " + etat);
+            listeProjets.getItems().add(p.getTitre() + " : " + etat);
         }
     }
 
