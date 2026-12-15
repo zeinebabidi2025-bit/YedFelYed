@@ -35,6 +35,9 @@ public class CreationProjetController {
 	        porteurlabel.setText(porteur.getPrenom()+ " " +porteur.getNom());
 	        // afficher nom et prenom du porteur
 	    }
+	 
+	 
+	 @FXML
 	 private void submit() {
 		 
 		   
@@ -55,8 +58,8 @@ public class CreationProjetController {
 	        try {
 	        	// creer un projet 
 	        	
-	            Projet p = porteur.creerProjet( titre.getText(), description.getText(),
-	                    montant,categorie.getValue());
+	            Projet p = porteur.creerProjet(titre.getText(),description.getText(),
+	                    m,categorie.getValue());
 	            
 	            projetservice.ajouterProjet(p); //// ajouter a la liste des projets
 
