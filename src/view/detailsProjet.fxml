@@ -1,58 +1,73 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/8"
+<BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="view.DetailsProjetController"
             prefWidth="800" prefHeight="550"
             style="-fx-background-color: #f4f6f8;">
 
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="15"
-              style="-fx-background-color: #1a73e8;">
+        <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-background-color: #1a73e8;">
             <padding>
                 <Insets top="15" right="20" bottom="15" left="20"/>
             </padding>
             <Label text="YedFelYed"
                    style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white;"/>
-            <Label text="Détails du projet"
-                   style="-fx-font-size: 18px; -fx-text-fill: white;"/>
+            <Label text="Détails du projet" style="-fx-font-size: 18px; -fx-text-fill: white;"/>
         </HBox>
     </top>
 
     <center>
-        <VBox spacing="18">
-            <padding>
-                <Insets top="30" right="40" bottom="30" left="40"/>
-            </padding>
+        <ScrollPane fitToWidth="true">
+            <VBox spacing="8">
+                <padding>
+                    <Insets top="25" right="40" bottom="25" left="40"/>
+                </padding>
 
-            <Label fx:id="labelTitre"
-                   style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+                <Label fx:id="labelTitre" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
 
-            <Label text="Description"/>
-            <Label fx:id="labelDescription" wrapText="true"/>
+                <Label text="Description" style="-fx-font-weight: bold;"/>
+                <Label fx:id="labelDescription" wrapText="true"/>
 
-            <Label text="Catégorie"/>
-            <Label fx:id="labelCategorie"/>
+                <Label text="Catégorie" style="-fx-font-weight: bold;"/>
+                <Label fx:id="labelCategorie"/>
 
-            <Label text="Montant souhaité"/>
-            <Label fx:id="labelMontantSouhaite"/>
+                <Label text="Impact" style="-fx-font-weight: bold;"/>
+                <Label fx:id="labelImpact"/>
 
-            <Label text="Montant collecté"/>
-            <Label fx:id="labelMontantCollecte"/>
+                <Label text="Porteur du projet" style="-fx-font-weight: bold;"/>
+                <Label fx:id="labelPorteur"/>
 
-            <Label text="Porteur du projet"/>
-            <Label fx:id="labelPorteur"/>
+                <Label text="Statut" style="-fx-font-weight: bold;"/>
+                <Label fx:id="labelStatut"/>
 
-            <Label text="Statut"/>
-            <Label fx:id="labelStatut"/>
+                <HBox spacing="25">
+                    <VBox>
+                        <Label text="Objectif" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="labelMontantSouhaite"/>
+                    </VBox>
+                    <VBox>
+                        <Label text="Collecté" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="labelMontantCollecte"/>
+                    </VBox>
+                    <VBox>
+                        <Label text="Restant" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="labelMontantRestant"/>
+                    </VBox>
+                </HBox>
 
-            <Button text="Retour à la liste" onAction="#retourListe"/>
-        </VBox>
+                <ProgressBar fx:id="barreProgression" prefWidth="400"/>
+
+                <HBox spacing="10">
+                    <Button fx:id="boutonContribuer" text="Contribuer" onAction="#contribuer"
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+                    <Button text="Retour à la liste" onAction="#retourListe"/>
+                </HBox>
+            </VBox>
+        </ScrollPane>
     </center>
-
 </BorderPane>

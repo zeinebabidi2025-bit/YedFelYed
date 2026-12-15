@@ -1,4 +1,3 @@
-
 package models;
 
 public class ProjetSocial extends Projet {
@@ -9,31 +8,32 @@ public class ProjetSocial extends Projet {
     public ProjetSocial(String titre, String description,
                         double montant, PorteurProjet porteur,
                         String publicCible, int nbBeneficiaires) {
-
         super(titre, description, montant, porteur);
-
-        this.publicCible = publicCible;
-        this.beneficiaires = nbBeneficiaires;
+        setPublicCible(publicCible);
+        setBeneficiaires(nbBeneficiaires);
     }
 
-    public String getPublicCible() {
-        return publicCible;
-    }
+    public String getPublicCible() { return publicCible; }
 
     public void setPublicCible(String publicCible) {
-        this.publicCible = publicCible;
+        this.publicCible = (publicCible == null) ? "" : publicCible;
     }
 
-    public int getBeneficiaires() {
-        return beneficiaires;
-    }
+    public int getBeneficiaires() { return beneficiaires; }
 
     public void setBeneficiaires(int beneficiaires) {
+        if (beneficiaires < 0) {
+            throw new IllegalArgumentException("Le nombre de bénéficiaires ne peut pas être négatif.");
+        }
         this.beneficiaires = beneficiaires;
     }
 
     @Override
-    public String getCategorie() {
-        return "Social";
+    public String getCategorie() { return "Social"; }
+
+    @Override
+    public String getImpact() {
+        return beneficiaires + " bénéficiaires"
+                + (publicCible.isBlank() ? "" : " (" + publicCible + ")");
     }
 }
