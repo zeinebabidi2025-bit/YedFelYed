@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="view.SuiviController"
+            prefWidth="800" prefHeight="550"
+            style="-fx-background-color: #f4f6f8;">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-background-color: #1a73e8;">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+            <Label text="Suivi de mes contributions"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Contribuer" onAction="#allerContribuer"/>
+            <Button text="Accueil" onAction="#retourAccueil"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="20" right="30" bottom="20" left="30"/>
+            </padding>
+
+            <Label fx:id="labelTotal" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+            <Label text="Mes contributions" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+            <ListView fx:id="listeContributions" prefHeight="180"/>
+
+            <Label text="Évolution des projets soutenus" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+            <ListView fx:id="listeProjets" prefHeight="180"/>
+        </VBox>
+    </center>
+</BorderPane>
