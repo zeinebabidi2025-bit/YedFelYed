@@ -38,10 +38,10 @@ public class CategoriesController {
             int i = nouveau.intValue();
             if (i >= 0 && i < affiches.size()) {
                 Projet p = affiches.get(i);
-                detail.setText(p.getNom()
+                detail.setText(p.getTitre()
                         + "\nCatégorie : " + p.getCategorie()
                         + "\nImpact : " + p.getImpact()
-                        + "\nObjectif : " + p.getObjectif() + " DT");
+                        + "\nObjectif : " + p.getMontantSouhaite() + " DT");
             }
         });
     }
@@ -73,7 +73,7 @@ public class CategoriesController {
         for (Projet p : projets) {
             if (choix.equals("Toutes") || p.getCategorie().equals(choix)) {
                 affiches.add(p);
-                liste.getItems().add(p.getNom() + " (" + p.getCategorie() + ")");
+                liste.getItems().add(p.getTitre() + " (" + p.getCategorie() + ")");
             }
         }
         detail.setText("Sélectionnez un projet");

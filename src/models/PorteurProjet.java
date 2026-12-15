@@ -84,14 +84,10 @@ public class PorteurProjet extends Utilisateur {
 	 }
 	 
 	
-	 public String getTelephone() { return telephone; }
+	 public String getTelephone() 
+	 { return telephone; }
 	
-	 public void setTelephone(String telephone) { this.telephone = telephone; }
-	
-	 public List<Projet> getProjets() {
-	  return new ArrayList<>(projets);
-	 }
-	
+
 	
 		public void setTelephone(String telephone) {
 			this.telephone = telephone;
