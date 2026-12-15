@@ -44,7 +44,7 @@ public class ContributionController {
     @FXML
     private void initialize() {
         for (Projet p : Main.getProjets()) {
-            listeProjets.getItems().add(p.getNom() + " [" + p.getStatut() + "]");
+            listeProjets.getItems().add(p.getTitre() + " [" + p.getStatut() + "]");
         }
         panneauDetails.setVisible(false);
     }
@@ -60,8 +60,9 @@ public class ContributionController {
         message.setText("");
         champMontant.setText("");
 
-        // Projet validé par l'administrateur ?
-        if (projetSelectionne.getStatut() != StatutProjet.VALIDE) {
+        // Projet pas encore validé (ou refusé) par l'administrateur ?
+        if (projetSelectionne.getStatut() == StatutProjet.EN_ATTENTE
+                || projetSelectionne.getStatut() == StatutProjet.REFUSE) {
             panneauDetails.setVisible(false);
             afficherErreur("Projet non disponible : il n'est pas validé.");
             return;
@@ -81,8 +82,8 @@ public class ContributionController {
 
     // Affiche l'objectif, le montant collecté et le montant restant
     private void afficherDetails() {
-        labelNom.setText(projetSelectionne.getNom());
-        labelObjectif.setText("Objectif : " + projetSelectionne.getObjectif() + " DT");
+        labelNom.setText(projetSelectionne.getTitre());
+        labelObjectif.setText("Objectif : " + projetSelectionne.getMontantSouhaite() + " DT");
         labelCollecte.setText("Collecté : " + projetSelectionne.getMontantCollecte() + " DT");
         labelRestant.setText("Restant : " + ContributionService.montantRestant(projetSelectionne) + " DT");
         barreProgression.setProgress(ContributionService.tauxFinancement(projetSelectionne));
