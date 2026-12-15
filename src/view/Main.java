@@ -8,17 +8,17 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import models.Donateur;
+import models.PorteurProjet;
 import models.Projet;
 import models.ProjetSocial;
-import models.StatutProjet;
 import services.UtilisateurService;
 
 public class Main extends Application{
 
-    // AJOUT : la fenêtre, pour changer d'écran depuis les autres classes
+    // la fenetre, pour changer d'écran depuis les autres classes
     private static Stage fenetre;
 
-    // AJOUT : projets de test
+    // projets de test
     private static ArrayList<Projet> projets = new ArrayList<>();
 
     @Override
@@ -28,10 +28,21 @@ public class Main extends Application{
         // Compte de test
         UtilisateurService.inscrire(new Donateur("Ben foulen", "foulen", "foulen@mail.com", "1234"));
 
-        // AJOUT : projets de test
-        projets.add(new ProjetSocial("Jardin partagé du quartier", 2000, 500, StatutProjet.VALIDE, "Familles du quartier", 120));
-        projets.add(new ProjetSocial("Atelier solidaire de couture", 1000, 0, StatutProjet.VALIDE, "Femmes au foyer", 40));
-        projets.add(new ProjetSocial("Cantine solidaire", 3000, 0, StatutProjet.EN_ATTENTE, "Étudiants", 200));
+        
+        PorteurProjet porteur = new PorteurProjet("Ben foulen", "porteur", "porteur@mail.com", "1234", "20123456");
+
+        Projet p1 = new ProjetSocial("Jardin partagé du quartier", "Un jardin pour le quartier", 2000, porteur, "Familles du quartier", 120);
+        p1.valider();
+        p1.ajouterContribution(500);
+        projets.add(p1);
+
+        Projet p2 = new ProjetSocial("Atelier solidaire de couture", "Un atelier pour des femmes", 1000, porteur, "Femmes au foyer", 40);
+        p2.valider();
+        projets.add(p2);
+
+        // Ce projet reste EN_ATTENTE (non validé)
+        Projet p3 = new ProjetSocial("Cantine solidaire", "Repas pour les étudiants", 3000, porteur, "Étudiants", 200);
+        projets.add(p3);
 
         // POUR TESTER MES ÉCRANS : enlever les // des 2 lignes suivantes
         // UtilisateurService.connecter("foulen@mail.com", "1234");
@@ -43,13 +54,13 @@ public class Main extends Application{
         stage.show();
     }
 
-    // AJOUT : changer d'écran dans la même fenêtre
+    
     public static void afficher(String fichier) throws IOException {
         Parent root = FXMLLoader.load(Main.class.getResource(fichier));
         fenetre.getScene().setRoot(root);
     }
 
-    // AJOUT
+    
     public static ArrayList<Projet> getProjets() {
         return projets;
     }
