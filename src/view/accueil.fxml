@@ -18,6 +18,8 @@
                    style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white;"/>
             <Region HBox.hgrow="ALWAYS"/>
             <Label fx:id="labelBienvenue" style="-fx-text-fill: white;"/>
+            <Button text="Contribuer" onAction="#allerContribution"/>
+            <Button text="Mon suivi" onAction="#allerSuivi"/>
             <Button text="Se déconnecter" onAction="#seDeconnecter"/>
         </HBox>
     </top>
