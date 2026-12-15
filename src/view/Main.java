@@ -1,68 +1,73 @@
 package view;
 
 import java.io.IOException;
-import java.util.ArrayList;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import models.Administrateur;
 import models.Donateur;
 import models.PorteurProjet;
 import models.Projet;
-import models.ProjetSocial;
+import services.ContributionService;
+import services.ProjetService;
 import services.UtilisateurService;
 
-public class Main extends Application{
+public class Main extends Application {
 
-    // la fenetre, pour changer d'écran depuis les autres classes
     private static Stage fenetre;
-
-    // projets de test
-    private static ArrayList<Projet> projets = new ArrayList<>();
 
     @Override
     public void start(Stage stage) throws Exception {
-        fenetre = stage; // AJOUT
+        fenetre = stage;
+        chargerDonneesDeTest();
 
-        // Compte de test
-        UtilisateurService.inscrire(new Donateur("Ben foulen", "foulen", "foulen@mail.com", "1234"));
-
-        
-        PorteurProjet porteur = new PorteurProjet("Ben foulen", "porteur", "porteur@mail.com", "1234", "20123456");
-
-        Projet p1 = new ProjetSocial("Jardin partagé du quartier", "Un jardin pour le quartier", 2000, porteur, "Familles du quartier", 120);
-        p1.valider();
-        p1.ajouterContribution(500);
-        projets.add(p1);
-
-        Projet p2 = new ProjetSocial("Atelier solidaire de couture", "Un atelier pour des femmes", 1000, porteur, "Femmes au foyer", 40);
-        p2.valider();
-        projets.add(p2);
-
-        // Ce projet reste EN_ATTENTE (non validé)
-        Projet p3 = new ProjetSocial("Cantine solidaire", "Repas pour les étudiants", 3000, porteur, "Étudiants", 200);
-        projets.add(p3);
-
-        // POUR TESTER MES ÉCRANS : enlever les // des 2 lignes suivantes
-        // UtilisateurService.connecter("foulen@mail.com", "1234");
-        // Parent root = FXMLLoader.load(getClass().getResource("contribution.fxml"));
-
-        Parent root = FXMLLoader.load(getClass().getResource("connexion.fxml"));
+        Parent root = FXMLLoader.load(Main.class.getResource("connexion.fxml"));
         stage.setTitle("YedFelYed");
-        stage.setScene(new Scene(root));
+        stage.setScene(new Scene(root, 900, 600));
         stage.show();
     }
 
-    
-    public static void afficher(String fichier) throws IOException {
-        Parent root = FXMLLoader.load(Main.class.getResource(fichier));
-        fenetre.getScene().setRoot(root);
+    private void chargerDonneesDeTest() {
+        ProjetService projetService = new ProjetService();
+
+        Donateur donateur = new Donateur("Ben foulen", "foulen", "foulen@mail.com", "1234");
+        PorteurProjet porteur = new PorteurProjet("Ben foulen", "porteur", "porteur@mail.com", "1234", "20123456");
+        Administrateur admin = new Administrateur("Admin", "admin", "admin@mail.com", "1234");
+
+        UtilisateurService.inscrire(donateur);
+        UtilisateurService.inscrire(porteur);
+        UtilisateurService.inscrire(admin);
+
+        Projet p1 = porteur.creerProjet("Jardin partagé du quartier", "Un jardin pour le quartier", 2000, "Social");
+        Projet p2 = porteur.creerProjet("Atelier solidaire de couture", "Un atelier pour des femmes", 1000, "Social");
+        Projet p3 = porteur.creerProjet("Cantine solidaire", "Repas pour les étudiants", 3000, "Social");
+        Projet p4 = porteur.creerProjet("Collecte de plastique", "Recyclage dans le quartier", 1500, "Environnemental");
+
+        projetService.ajouterProjet(p1);
+        projetService.ajouterProjet(p2);
+        projetService.ajouterProjet(p3);   // reste EN_ATTENTE
+        projetService.ajouterProjet(p4);
+
+        p1.valider();
+        p2.valider();
+        p4.valider();
+
+        ContributionService.contribuer(donateur, p1, 500);
     }
 
-    
-    public static ArrayList<Projet> getProjets() {
-        return projets;
+    // Charge un écran et renvoie son contrôleur
+    public static <T> T afficher(String fichier) throws IOException {
+        FXMLLoader loader = new FXMLLoader(Main.class.getResource(fichier));
+        Parent root = loader.load();
+        fenetre.getScene().setRoot(root);
+        return loader.getController();
+    }
+
+    public static void afficherVue(Parent root) {
+        fenetre.getScene().setRoot(root);
     }
 
     public static void main(String[] args) {

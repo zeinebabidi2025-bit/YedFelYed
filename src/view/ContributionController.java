@@ -1,6 +1,8 @@
 package view;
 
 import java.io.IOException;
+import java.util.List;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -13,6 +15,7 @@ import models.Projet;
 import models.StatutProjet;
 import models.Utilisateur;
 import services.ContributionService;
+import services.ProjetService;
 import services.UtilisateurService;
 
 public class ContributionController {
@@ -40,10 +43,14 @@ public class ContributionController {
 
     private Projet projetSelectionne;
 
+    // La liste unique des projets (vient de ProjetService, plus de Main)
+    private List<Projet> projets;
+
     // Au chargement de l'écran : remplir la liste des projets
     @FXML
     private void initialize() {
-        for (Projet p : Main.getProjets()) {
+        projets = new ProjetService().getTousLesProjets();
+        for (Projet p : projets) {
             listeProjets.getItems().add(p.getTitre() + " [" + p.getStatut() + "]");
         }
         panneauDetails.setVisible(false);
@@ -56,7 +63,7 @@ public class ContributionController {
         if (position < 0) {
             return;
         }
-        projetSelectionne = Main.getProjets().get(position);
+        projetSelectionne = projets.get(position);
         message.setText("");
         champMontant.setText("");
 

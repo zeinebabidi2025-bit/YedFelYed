@@ -1,6 +1,7 @@
 package services;
 
 import java.util.ArrayList;
+
 import models.Contribution;
 import models.Donateur;
 import models.Projet;
@@ -10,9 +11,10 @@ public class ContributionService {
 
     private static ArrayList<Contribution> contributions = new ArrayList<>();
 
-    // Enregistre une contribution.
-    // Renvoie "OK" si tout s'est bien passé, sinon le message d'erreur.
     public static String contribuer(Donateur donateur, Projet projet, double montant) {
+        if (donateur == null || projet == null) {
+            return "Donateur ou projet manquant.";
+        }
         if (objectifAtteint(projet)) {
             return "L'objectif de ce projet est déjà atteint.";
         }
@@ -24,13 +26,19 @@ public class ContributionService {
         }
 
         Contribution c = new Contribution(montant, donateur, projet);
+        if (!projet.enregistrerContribution(c)) {
+            return "La contribution n'a pas pu être enregistrée.";
+        }
         contributions.add(c);
-        projet.getContributions().add(c);
-        projet.ajouterContribution(montant);
+
+        NotificationService notif = NotificationService.getInstance();
+        notif.notifierContribution(projet.getPorteur(), projet, montant);
+        if (projet.getStatut() == StatutProjet.FINANCE) {
+            notif.notifierObjectifAtteint(projet.getPorteur(), projet);
+        }
         return "OK";
     }
 
-    // Contributions d'un donateur
     public static ArrayList<Contribution> historique(Donateur donateur) {
         ArrayList<Contribution> resultat = new ArrayList<>();
         for (Contribution c : contributions) {
@@ -41,7 +49,6 @@ public class ContributionService {
         return resultat;
     }
 
-    // Total donné par un donateur
     public static double totalDonne(Donateur donateur) {
         double total = 0;
         for (Contribution c : historique(donateur)) {
@@ -50,25 +57,16 @@ public class ContributionService {
         return total;
     }
 
-    // L'objectif est-il atteint ?
     public static boolean objectifAtteint(Projet projet) {
         return projet.getStatut() == StatutProjet.FINANCE
                 || projet.getMontantCollecte() >= projet.getMontantSouhaite();
     }
 
-    // Montant qui reste à collecter
     public static double montantRestant(Projet projet) {
-        if (objectifAtteint(projet)) {
-            return 0;
-        }
-        return projet.getMontantSouhaite() - projet.getMontantCollecte();
+        return projet.getMontantRestant();
     }
 
-    // Taux de financement entre 0 et 1 (pour la barre de progression)
     public static double tauxFinancement(Projet projet) {
-        if (objectifAtteint(projet)) {
-            return 1;
-        }
-        return projet.getMontantCollecte() / projet.getMontantSouhaite();
+        return projet.getTauxFinancement();
     }
 }
